@@ -1,35 +1,6 @@
 import { easeInOut, motion } from "motion/react"
 import { Cursor } from '../../components/motion-primitives/cursor';
 
-const MouseIcon = (props) => {
-  return (
-    <svg
-      xmlns='http://www.w3.org/2000/svg'
-      width={26}
-      height={31}
-      fill='none'
-      {...props}
-    >
-      <g clipPath='url(#a)'>
-        <path
-          fill={'#000000'}
-          fillRule='evenodd'
-          stroke={'#fff'}
-          strokeLinecap='square'
-          strokeWidth={2}
-          d='M21.993 14.425 2.549 2.935l4.444 23.108 4.653-10.002z'
-          clipRule='evenodd'
-        />
-      </g>
-      <defs>
-        <clipPath id='a'>
-          <path fill={'#000000'} d='M0 0h26v31H0z' />
-        </clipPath>
-      </defs>
-    </svg>
-  );
-};
-
 function T_S({name}){
     //Class
     let cl = "w-26 h-26 mx-1 mt-2 rounded-3xl border-4 p-2 border-red-600 bg-red-900"
@@ -174,33 +145,21 @@ function T_S({name}){
     }
     return(
     <div>
-        <a href={url_link} target="_blank" className="cursor-none">
-                <Cursor
+        <Cursor
           attachToParent
-          variants={{
-            initial: {scale: 0.3, opacity: 0 },
-            animate: {scale: 1, opacity: 1 },
-            exit: {scale: 0.3, opacity: 0 },
-          }}
-          transition={{
-            ease: 'easeInOut',
-            duration: 0.15,
-          }}
-          className='left-4 top-7'
+          className='top-10'
         >
-          <div>
-            <MouseIcon/>
-            <div className='ml-4 rounded-sm bg-black px-2 py-0.5 text-white'>
+            <div className='ml-2 bg-black border-2 rounded-xl border-white px-3 py-1 text-lg text-white'>
               {name}
             </div>
-          </div>
         </Cursor>
-        <motion.img whileHover={{ scale: 1.2, y: -10}}
+        <a href={url_link} target="_blank">
+         <motion.div whileHover={{ scale: 1.1, y: -10}}
         whileTap={{ scale: 0.95, y: 5}}
-        transition={easeInOut}
-        
-        src= {file_path} class={cl}
-        ></motion.img>
+        transition={easeInOut}>
+        <img src= {file_path} class={cl}
+        ></img>
+        </motion.div>
         </a>
     </div>
     )         
