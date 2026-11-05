@@ -96,7 +96,7 @@ function Project_Cards({image_name}){
             has_youtube_demo = false;
             break;
         case "L-Sektion":
-            im_path = "assets/WIP.jpg"
+            im_path = "assets/L-Sek.png"
             project_description = "This is a work-in-progress website that I am building for a student faculty. The idea is to build a product where users can update everything necessary without changing any code, which is achieved with the help of Sanity.io and ImageKit.io."
             tag_array = ["TypeScript", "React", "Tailwind", "Motion"]
             card_class = "flex flex-col mx-2 w-155 xl:h-180 rounded-3xl border-4 my-4 bg-red-950 border-red-600"
