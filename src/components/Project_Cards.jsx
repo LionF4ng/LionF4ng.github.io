@@ -4,20 +4,20 @@ import Project_Tag from "./Project_Tag"
 function demos(has_y_d, has_i_d, y_link, i_link){
     if (has_y_d || has_i_d){
         return(
-            <>
-                {has_y_d ? <motion.a whileHover={{ scale: 1.1 }}
+            <div className="flex mt-auto pb-5" >
+                {has_y_d && <motion.a whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95}}
-                transition={easeInOut} href= {y_link} target="_blank" class="flex w-fit ml-5 my-auto mb-5">
-                    <img src="assets/youtube.png" class="w-14"></img>
-                    <p class="text-2xl ml-2 my-auto text-white">Youtube Demo</p>
-                </motion.a> : <></>}
-                {has_i_d ? <motion.a whileHover={{ scale: 1.1 }}
+                transition={easeInOut} href= {y_link} target="_blank" className="flex w-fit mx-5">
+                    <img src="assets/youtube.png" className="w-14"></img>
+                    <p class="text-xl md:text-2xl ml-2 my-auto text-white">Youtube Demo</p>
+                </motion.a>}
+                {has_i_d && <motion.a whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95}}
-                transition={easeInOut} href= {i_link} target="_blank" class="flex w-fit ml-5 my-auto mb-5">
-                    <img src="assets/demo.png" class="w-14"></img>
-                    <p class="text-2xl ml-2 my-auto text-white">Demo</p>
-                </motion.a> : <></>}
-            </>
+                transition={easeInOut} href= {i_link} target="_blank" className="flex w-fit mx-5">
+                    <img src="assets/demo.png" className="w-14"></img>
+                    <p class="text-xl md:text-2xl ml-2 my-auto text-white">Try it</p>
+                </motion.a>}
+            </div>
         )
     }
 }
@@ -47,9 +47,10 @@ function Project_Cards({image_name}){
             project_description = "Logos is a natural language processing system that allows the user to translate natural language into formal logic, both with and without the use of Large Language Models. This project was my master thesis work."
             tag_array = ["SWI-Prolog", "Answer Set Programming", "NLTK", "CFG", "LLM", "Flask"]
             interactive_demo_link = "https://nl-to-logic.onrender.com/"
+            youtube_link = "https://youtu.be/u23G_ZEtdiw"
             card_class = "flex flex-col mx-2 w-155 xl:h-180 rounded-3xl border-4 my-4 bg-red-950 border-red-600"
             has_interactive_demo = true;
-            has_youtube_demo = false;
+            has_youtube_demo = true;
             break;
         case "Salify":
             im_path = "assets/Salify.png"
@@ -96,15 +97,16 @@ function Project_Cards({image_name}){
             break;
         case "L-Sektion":
             im_path = "assets/WIP.jpg"
-            project_description = "This is a work-in-progress website that I am building for a student faculty. The idea is to build a product where users can update everything necessary without changing any code."
+            project_description = "This is a work-in-progress website that I am building for a student faculty. The idea is to build a product where users can update everything necessary without changing any code, which is achieved with the help of Sanity.io and ImageKit.io."
             tag_array = ["TypeScript", "React", "Tailwind", "Motion"]
             card_class = "flex flex-col mx-2 w-155 xl:h-180 rounded-3xl border-4 my-4 bg-red-950 border-red-600"
+            youtube_link="https://youtu.be/t_r9Hy5a-Go"
             has_interactive_demo = false;
-            has_youtube_demo = false;
+            has_youtube_demo = true;
             break;
         case "S-Sektion":
             im_path = "assets/WIP.jpg"
-            project_description = "This is a work-in-progress website that I am building for a student faculty. The idea is to build a product where users can update everything necessary without changing any code."
+            project_description = "This is a work-in-progress website that I am building for a student faculty. The idea is to build a product where users can update everything necessary without changing any code, with the help os sanity.io and imagekit.io."
             tag_array = ["TypeScript", "React", "Tailwind", "Motion", "Blender"]
             card_class = "flex flex-col mx-2 w-155 xl:h-180 rounded-3xl border-4 my-4 bg-red-950 border-red-600"
             has_interactive_demo = false;
