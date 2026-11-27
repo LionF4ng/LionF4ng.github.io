@@ -147,16 +147,20 @@ function T_S({name}){
     <div>
         <Cursor
           attachToParent
-          className='top-10'
         >
-            <div className='ml-2 bg-black border-2 rounded-xl border-white px-3 py-1 text-lg text-white'>
+            <motion.div
+            initial={{ scale: 0}}
+            animate={{ scale: 1}}
+            transition={easeInOut} 
+            className='ml-2 bg-black border-2 rounded-xl border-white px-3 py-1 text-lg text-white'>
               {name}
-            </div>
+            </motion.div>
         </Cursor>
         <a href={url_link} target="_blank">
          <motion.div whileHover={{ scale: 1.1, y: -10}}
         whileTap={{ scale: 0.95, y: 5}}
-        transition={easeInOut}>
+        transition={easeInOut}
+        className="cursor-none">
         <img src= {file_path} class={cl}
         ></img>
         </motion.div>

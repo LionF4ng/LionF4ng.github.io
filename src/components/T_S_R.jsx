@@ -1,10 +1,8 @@
 import T_S from './T_S.jsx'
 
-//Class
-const cl = "w-7xl flex flex-wrap mx-2 justify-center"
 function T_S_R(){ 
         return(
-            <div class={cl}>
+            <div class="w-7xl flex flex-wrap mx-2 justify-center">
                 <T_S name={"C++"}/>
                 <T_S name={"C#"}/>
                 <T_S name={"Java"}/>
