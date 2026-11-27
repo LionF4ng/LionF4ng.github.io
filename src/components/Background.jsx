@@ -82,12 +82,14 @@ export default function ParticleBackground() {
     };
 
     const onTouchMove = (e) => {
-      const t = e.touches[0];
-      mouse.px = mouse.x;
-      mouse.py = mouse.y;
-      setPointer(t.clientX, t.clientY);
-      e.preventDefault();
-    };
+    const t = e.touches[0];
+    mouse.px = mouse.x;
+    mouse.py = mouse.y;
+    setPointer(t.clientX, t.clientY);
+    // no e.preventDefault()
+  };
+
+  window.addEventListener('touchmove', onTouchMove, { passive: true });
 
     const onTouchStart = (e) => {
       const t = e.touches[0];
