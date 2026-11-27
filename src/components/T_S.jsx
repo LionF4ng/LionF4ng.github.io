@@ -3,7 +3,7 @@ import { Cursor } from '../../components/motion-primitives/cursor';
 
 function T_S({name}){
     //Class
-    let cl = "w-26 h-26 mx-1 mt-2 rounded-3xl border-4 p-2 border-red-600 bg-red-900"
+    let cl = "w-26 h-26 mx-1 mt-2 rounded-3xl border-4 p-2 border-red-700 bg-red-700/35"
     //File Path
     let file_path = "assets/"
     //Link for the tech tags

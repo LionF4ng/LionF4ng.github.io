@@ -3,12 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import T_S_R from './components/T_S_R.jsx'
+import Background from './components/Background.jsx'
 import Project_Cards from './components/Project_Cards.jsx'
 import Social_Bar from './components/Socials_Bar.jsx'
 import {motion,easeInOut} from 'motion/react'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <Background/>
     <Social_Bar/>
 
     {/*Render the name card*/}
