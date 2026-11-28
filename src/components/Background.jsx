@@ -37,6 +37,8 @@ export default function ParticleBackground() {
       canvas.width = W * DPR;
       canvas.height = H * DPR;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.fillStyle = '#05060a';
+      ctx.fillRect(0, 0, W, H);
       buildGrid();
     }
 
@@ -89,8 +91,6 @@ export default function ParticleBackground() {
     // no e.preventDefault()
   };
 
-  window.addEventListener('touchmove', onTouchMove, { passive: true });
-
     const onTouchStart = (e) => {
       const t = e.touches[0];
       mouse.px = t.clientX;
@@ -104,7 +104,7 @@ export default function ParticleBackground() {
     };
 
     window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('mouseleave', endPointer);
     window.addEventListener('touchend', endPointer);
@@ -211,7 +211,11 @@ export default function ParticleBackground() {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 w-full h-full -z-10"
-      style={{ pointerEvents: 'none' }}
+      style={{ pointerEvents: 'none',
+               willChange: 'transform',
+               transform: 'translateZ(0)',
+               backfaceVisibility: 'hidden'
+            }}
     />
   );
 }
