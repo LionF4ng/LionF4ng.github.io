@@ -1,5 +1,5 @@
 // components/ParticleBackground.js
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState} from 'react';
 
 const CFG = {
   spacing: 17,
@@ -12,10 +12,51 @@ const CFG = {
   maxSpeed: 28,
   baseHue: 215,
   hueRange: 130,
+  mobileBreakpoint: 768,
 };
 
 export default function ParticleBackground() {
   const canvasRef = useRef(null);
+
+  // ---------- Mobile state ----------
+  const [isMobile, setIsMobile] = useState(
+    window.innerWidth < CFG.mobileBreakpoint
+  );
+
+  // Keep a ref in sync so the animation loop can read it without re-running the effect
+  const isMobileRef = useRef(isMobile);
+
+  useEffect(() => {
+    isMobileRef.current = isMobile;
+  }, [isMobile]);
+
+  // Listen for viewport changes (resize / rotation) to update the state
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${CFG.mobileBreakpoint - 1}px)`);
+
+    const update = () => setIsMobile(mq.matches);
+    mq.addEventListener('change', update);
+
+    // Also handle orientation change on some browsers
+    window.addEventListener('resize', update);
+
+    return () => {
+      mq.removeEventListener('change', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  // Listen for viewport changes (resize / rotation) to update the state
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${CFG.mobileBreakpoint - 1}px)`);
+
+    const update = () => setIsMobile(mq.matches);
+    mq.addEventListener('change', update);
+
+    return () => {
+      mq.removeEventListener('change', update);
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -74,6 +115,7 @@ export default function ParticleBackground() {
     }
 
     const onMouseMove = (e) => {
+      if (isMobileRef.current) return;
       if (mouse.active) {
         mouse.px = mouse.x;
         mouse.py = mouse.y;
@@ -84,6 +126,7 @@ export default function ParticleBackground() {
     };
 
     const onTouchMove = (e) => {
+    if (isMobileRef.current) return;
     const t = e.touches[0];
     mouse.px = mouse.x;
     mouse.py = mouse.y;
@@ -92,6 +135,7 @@ export default function ParticleBackground() {
   };
 
     const onTouchStart = (e) => {
+      if (isMobileRef.current) return;
       const t = e.touches[0];
       mouse.px = t.clientX;
       mouse.py = t.clientY;
@@ -120,7 +164,7 @@ export default function ParticleBackground() {
 
       const mxv = mouse.x - mouse.px;
       const myv = mouse.y - mouse.py;
-      const hasCursor = mouse.active;
+      const hasCursor = mouse.active && !isMobileRef.current;
 
       for (let i = 0; i < count; i++) {
         let fx = (ox[i] - px[i]) * spring;
